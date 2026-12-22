@@ -41,7 +41,7 @@ log = logging.getLogger(__name__)
 MODULES_DIR = Path(__file__).parent.parent.parent / "Modules"
 GROQ_KEY = os.environ.get("GROQ_KEY_MODULE", "")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 # Delay between API calls (seconds).
 # Groq free tier for llama-3.3-70b: ~6000 TPM input limit.

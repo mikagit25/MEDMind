@@ -781,7 +781,7 @@ async def _verify_mcq_job() -> None:
         """Single-question LLM call, provider chain Groq→Cerebras→SambaNova→Gemini."""
         chains = [
             (_GROQ_KEYS,      lambda k: _call_openai_compat(_GROQ_URL,      k, "openai/gpt-oss-20b", "", prompt)),
-            (_CEREBRAS_KEYS,  lambda k: _call_openai_compat(_CEREBRAS_URL,  k, "gemma-4-31b",             "", prompt)),
+            (_CEREBRAS_KEYS,  lambda k: _call_openai_compat(_CEREBRAS_URL,  k, "qwen-3.8-27b",             "", prompt)),
             (_SAMBANOVA_KEYS, lambda k: _call_openai_compat(_SAMBANOVA_URL, k, "Meta-Llama-3.3-70B-Instruct", "", prompt)),
             (_GEMINI_KEYS,    lambda k: _call_gemini(k, "", prompt)),
         ]
@@ -891,9 +891,20 @@ async def _qa_lesson_translations_job() -> None:
                     if not lesson:
                         continue
                     en_text  = _article_to_text(lesson.content or [])
-                    tr_blocks = lt.content_json if isinstance(lt.content_json, list) else []
-                    tr_text  = _article_to_text(tr_blocks)
+                    tr_text  = _article_to_text(lt.content_json or [])
                     if not en_text.strip() or not tr_text.strip():
+                        # Mark as scored so the same rows are not re-selected
+                        # forever; an empty translation goes back to the queue.
+                        lt_obj = await db2.get(LessonTranslation, (lt.lesson_id, lt.locale))
+                        if lt_obj:
+                            if not tr_text.strip() and en_text.strip():
+                                lt_obj.translation_quality = 0.0
+                                lt_obj.status = "pending"
+                                lt_obj.error_message = "QA: empty translation"
+                                retranslate += 1
+                            else:
+                                lt_obj.translation_quality = 1.0
+                            await db2.commit()
                         continue
                     qa = await check_translation_quality(
                         original_en=en_text[:3000],

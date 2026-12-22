@@ -25,7 +25,7 @@ import httpx
 logger = logging.getLogger(__name__)
 
 _GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-_GROQ_MODEL = "qwen/qwen3.6-27b"
+_GROQ_MODEL = "qwen/qwen3.8-27b"
 
 
 def _dedup(lst: list[str]) -> list[str]:

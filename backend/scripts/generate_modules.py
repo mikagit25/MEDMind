@@ -58,7 +58,7 @@ CEREBRAS_KEYS = [
 ]
 ANTHROPIC_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 
-GROQ_MODEL     = "llama-3.3-70b-versatile"
+GROQ_MODEL     = "openai/gpt-oss-120b"
 CEREBRAS_MODEL = "llama3.1-70b"
 HAIKU_MODEL    = "claude-haiku-4-5-20251001"
 SONNET_MODEL   = "claude-sonnet-4-6"

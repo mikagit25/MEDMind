@@ -37,7 +37,7 @@ class TPDLimitError(Exception):
 
 
 # ── Config ────────────────────────────────────────────────────────────────────
-GROQ_MODEL  = "qwen/qwen3.6-27b"
+GROQ_MODEL  = "qwen/qwen3.8-27b"
 # OpenRouter: fallback when all Groq keys hit daily limit
 OPENROUTER_KEY   = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_URL   = "https://openrouter.ai/api/v1/chat/completions"

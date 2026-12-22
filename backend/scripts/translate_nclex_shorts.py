@@ -88,12 +88,12 @@ def _build_providers() -> list[dict]:
     if groq_keys:
         providers.append({
             "name": "groq", "url": "https://api.groq.com/openai/v1/chat/completions",
-            "model": "qwen/qwen3.6-27b", "keys": groq_keys,
+            "model": "qwen/qwen3.8-27b", "keys": groq_keys,
         })
     if cerebras_keys:
         providers.append({
             "name": "cerebras", "url": "https://api.cerebras.ai/v1/chat/completions",
-            "model": "gemma-4-31b", "keys": cerebras_keys,
+            "model": "qwen-3.8-27b", "keys": cerebras_keys,
         })
     if sambanova_keys:
         providers.append({

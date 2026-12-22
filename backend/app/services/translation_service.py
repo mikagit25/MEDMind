@@ -394,8 +394,8 @@ async def _call_gemini(key: str, system_prompt: str, user_content: str) -> str |
 async def _call_translation_api(system_prompt: str, user_content: str) -> str:
     """Try all provider pools in order; fall back to Ollama as last resort."""
     providers = [
-        (_GROQ_KEYS,      lambda k: _call_openai_compat(_GROQ_URL,      k, "qwen/qwen3.6-27b",        system_prompt, user_content, extra_params={"reasoning_effort": "none"})),
-        (_CEREBRAS_KEYS,  lambda k: _call_openai_compat(_CEREBRAS_URL,  k, "gemma-4-31b",             system_prompt, user_content)),
+        (_GROQ_KEYS,      lambda k: _call_openai_compat(_GROQ_URL,      k, "qwen/qwen3.8-27b",        system_prompt, user_content, extra_params={"reasoning_effort": "none"})),
+        (_CEREBRAS_KEYS,  lambda k: _call_openai_compat(_CEREBRAS_URL,  k, "qwen-3.8-27b",             system_prompt, user_content)),
         (_SAMBANOVA_KEYS, lambda k: _call_openai_compat(_SAMBANOVA_URL, k, "Meta-Llama-3.3-70B-Instruct", system_prompt, user_content)),
         (_GEMINI_KEYS,    lambda k: _call_gemini(k, system_prompt, user_content)),
     ]

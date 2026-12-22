@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     GROQ_API_KEY_3: str = ""
     GROQ_API_KEY_4: str = ""
     GROQ_API_KEY_5: str = ""
-    GROQ_MODEL: str = "qwen/qwen3.6-27b"
+    GROQ_MODEL: str = "qwen/qwen3.8-27b"
     # Dedicated key for module/course content generation scripts (not user AI)
     GROQ_KEY_MODULE: str = ""
     GROQ_KEY_MODULE_2: str = ""  # secondary key — extends TPM limit
@@ -66,7 +66,7 @@ class Settings(BaseSettings):
     CEREBRAS_API_KEY_4: str = ""
     CEREBRAS_API_KEY_5: str = ""
     CEREBRAS_API_KEY_6: str = ""
-    CEREBRAS_MODEL: str = "gemma-4-31b"
+    CEREBRAS_MODEL: str = "qwen-3.8-27b"
 
     # SambaNova (free tier — cloud.sambanova.ai, OpenAI-compatible)
     SAMBANOVA_API_KEY: str = ""

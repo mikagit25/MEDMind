@@ -43,7 +43,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger(__name__)
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL   = settings.GROQ_MODEL or "qwen/qwen3.6-27b"
+GROQ_MODEL   = settings.GROQ_MODEL or "qwen/qwen3.8-27b"
 
 
 # ─── Key pool ────────────────────────────────────────────────────────────────

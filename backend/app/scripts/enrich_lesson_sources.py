@@ -68,7 +68,7 @@ async def _cerebras_query(prompt: str) -> str | None:
                     _CEREBRAS_URL,
                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                     json={
-                        "model": "gemma-4-31b",
+                        "model": "qwen-3.8-27b",
                         "messages": [{"role": "user", "content": prompt}],
                         "max_tokens": 60,
                         "temperature": 0.0,

@@ -122,8 +122,8 @@ PROVIDERS = {
     "groq": {
         "base_url":   "https://api.groq.com/openai/v1/chat/completions",
         "env_vars":   ["GROQ_API_KEY_3", "GROQ_API_KEY_4", "GROQ_API_KEY_5"],
-        "models":     ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
-        "default":    "llama-3.3-70b-versatile",
+        "models":     ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+        "default":    "openai/gpt-oss-120b",
         "rpd":        14400,
         "rpm":        30,
         "speed":      "~700 tok/s",

@@ -43,7 +43,7 @@ PUBLISHED_STATUSES = {"passed", "human_reviewed"}
 BLOCKED_STATUSES = {"pending", "failed"}
 
 _GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
-_GROQ_MODEL = "qwen/qwen3.6-27b"
+_GROQ_MODEL = "qwen/qwen3.8-27b"
 
 def _dedup(lst: list[str]) -> list[str]:
     seen: set[str] = set()
@@ -151,7 +151,26 @@ async def _fetch_source_text(url: str, timeout: int = 10) -> str:
 def _article_to_text(article_body: list[dict]) -> str:
     """Convert article body blocks to plain text."""
     parts: list[str] = []
+    # Lessons store content as a dict ({"intro": ..., "sections": [...]}) rather
+    # than a list of typed blocks — collect every string value in that case.
+    if isinstance(article_body, (dict, str)):
+        def _walk(node) -> None:
+            if isinstance(node, str):
+                parts.append(node)
+            elif isinstance(node, dict):
+                for v in node.values():
+                    _walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    _walk(v)
+        _walk(article_body)
+        return " ".join(parts)
     for block in (article_body or []):
+        if isinstance(block, str):
+            parts.append(block)
+            continue
+        if not isinstance(block, dict):
+            continue
         btype = block.get("type", "")
         content = block.get("content", "")
         if isinstance(content, dict):

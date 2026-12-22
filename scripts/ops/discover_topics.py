@@ -33,7 +33,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger(__name__)
 
 GROQ_URL    = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL  = "llama-3.3-70b-versatile"
+GROQ_MODEL  = "openai/gpt-oss-120b"
 EXTRA_FILE  = os.path.join(os.path.dirname(__file__), "topics_extra.json")
 
 DISCOVERY_PROMPT = """\

@@ -128,7 +128,7 @@ VERIFY_GROQ_KEYS = _dedup([
     os.getenv("GROQ_KEY_CASES", ""),
 ])
 GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "qwen/qwen3.6-27b"
+GROQ_MODEL = "qwen/qwen3.8-27b"
 
 _reset_at: dict[str, float] = {k: 0.0 for k in VERIFY_GROQ_KEYS}
 

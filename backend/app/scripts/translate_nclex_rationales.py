@@ -36,7 +36,7 @@ CEREBRAS_KEYS = _dedup([
 ])
 
 CEREBRAS_URL = "https://api.cerebras.ai/v1/chat/completions"
-CEREBRAS_MODEL = "gemma-4-31b"
+CEREBRAS_MODEL = "qwen-3.8-27b"
 
 OPENROUTER_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"

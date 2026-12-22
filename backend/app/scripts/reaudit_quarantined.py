@@ -116,14 +116,14 @@ async def _classify_with_llm(question: MCQQuestion) -> Optional[dict]:
 
     # Try Groq first (content pipeline keys)
     for key in _GROQ_KEYS:
-        result = await _call_llm(question.question or "", opts_str, rationale, key, _GROQ_URL, "qwen/qwen3.6-27b")
+        result = await _call_llm(question.question or "", opts_str, rationale, key, _GROQ_URL, "qwen/qwen3.8-27b")
         if result is not None:
             return result
         await asyncio.sleep(2)
 
     # Fallback: Cerebras
     for key in _CEREBRAS_KEYS:
-        result = await _call_llm(question.question or "", opts_str, rationale, key, _CEREBRAS_URL, "gemma-4-31b")
+        result = await _call_llm(question.question or "", opts_str, rationale, key, _CEREBRAS_URL, "qwen-3.8-27b")
         if result is not None:
             return result
         await asyncio.sleep(2)

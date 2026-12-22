@@ -66,7 +66,7 @@ def _load_keys(prefix: str) -> list[str]:
 PROVIDERS = {
     "cerebras": {
         "url": "https://api.cerebras.ai/v1/chat/completions",
-        "model": "gemma-4-31b",
+        "model": "qwen-3.8-27b",
         "keys": _load_keys("CEREBRAS_API_KEY"),
     },
     "sambanova": {
@@ -76,7 +76,7 @@ PROVIDERS = {
     },
     "groq": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
-        "model": "qwen/qwen3.6-27b",
+        "model": "qwen/qwen3.8-27b",
         # KEY_3/4/5 for content pipeline — KEY_1/KEY_2 reserved for user AI tutor
         "keys": [k for src in [_load_keys("GROQ_API_KEY_3"), _load_keys("GROQ_API_KEY_4"), _load_keys("GROQ_API_KEY_5")] for k in src],
     },

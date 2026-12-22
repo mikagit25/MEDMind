@@ -46,7 +46,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger(__name__)
 
 GROQ_API_URL   = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL     = settings.GROQ_MODEL or "qwen/qwen3.6-27b"
+GROQ_MODEL     = settings.GROQ_MODEL or "qwen/qwen3.8-27b"
 TOPICS_FILE    = Path(__file__).parent / "vet_article_topics.json"
 TOGETHER_URL   = "https://api.together.xyz/v1/images/generations"
 TOGETHER_MODEL = "black-forest-labs/FLUX.1-schnell"

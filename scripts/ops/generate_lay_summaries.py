@@ -39,7 +39,7 @@ log = logging.getLogger(__name__)
 MODULES_DIR = Path(__file__).parent.parent.parent / "Modules"
 GROQ_KEY = os.environ.get("GROQ_KEY_MODULE", "")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 CALL_DELAY = 22.0       # seconds between calls (6000 TPM limit)
 RATE_LIMIT_SLEEP = 70   # sleep after 429

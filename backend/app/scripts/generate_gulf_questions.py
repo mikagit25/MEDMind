@@ -57,7 +57,7 @@ CEREBRAS_URL = "https://api.cerebras.ai/v1/chat/completions"
 # Build unified key pool: (key, url, model)
 ALL_LLM_SLOTS = (
     [(k, GROQ_URL, "qwen/qwen3.8-27b") for k in _GROQ_KEYS] +
-    [(k, CEREBRAS_URL, "gemma-4-31b") for k in _CEREBRAS_KEYS]
+    [(k, CEREBRAS_URL, "qwen-3.8-27b") for k in _CEREBRAS_KEYS]
 )
 
 # Legacy alias for logging

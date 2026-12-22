@@ -236,7 +236,7 @@ async def _generate_script_groq(image_info: dict, lang: str, prompt: str) -> dic
                         "https://api.groq.com/openai/v1/chat/completions",
                         headers={"Authorization": f"Bearer {k}", "Content-Type": "application/json"},
                         json={
-                            "model": "llama-3.3-70b-versatile",
+                            "model": "openai/gpt-oss-120b",
                             "messages": [{"role": "user", "content": prompt}],
                             "max_tokens": 700,
                             "temperature": 0.4,

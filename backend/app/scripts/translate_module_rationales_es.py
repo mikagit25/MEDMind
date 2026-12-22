@@ -38,7 +38,7 @@ CEREBRAS_KEYS = _dedup([
 ])
 
 CEREBRAS_URL = "https://api.cerebras.ai/v1/chat/completions"
-CEREBRAS_MODEL = "gemma-4-31b"
+CEREBRAS_MODEL = "qwen-3.8-27b"
 
 # OpenRouter fallback when Cerebras returns 402
 OPENROUTER_KEY = os.getenv("OPENROUTER_API_KEY", "")

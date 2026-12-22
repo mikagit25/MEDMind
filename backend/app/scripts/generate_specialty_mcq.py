@@ -37,7 +37,7 @@ def _dedup(keys: list) -> list:
 # Cerebras: 6 keys, no daily token cap
 CEREBRAS_KEYS = _dedup([os.getenv(f"CEREBRAS_API_KEY{'_' + str(i) if i else ''}", "") for i in range(7)])
 CEREBRAS_URL = "https://api.cerebras.ai/v1/chat/completions"
-CEREBRAS_MODEL = "gemma-4-31b"  # same model used for NCLEX translations
+CEREBRAS_MODEL = "qwen-3.8-27b"  # same model used for NCLEX translations
 
 # SambaNova: fast inference, no daily cap issues with these dedicated keys
 SAMBANOVA_KEYS = _dedup([
@@ -59,7 +59,7 @@ GROQ_KEYS = _dedup([
     os.getenv("GROQ_API_KEY_3", ""),
 ])
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.1-8b-instant"
+GROQ_MODEL = "openai/gpt-oss-20b"
 
 TARGET_QUESTIONS = 80
 MIN_THRESHOLD = 80

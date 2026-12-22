@@ -81,12 +81,12 @@ log = logging.getLogger(__name__)
 # ── Groq config ─────────────────────────────────────────────────────────────────
 GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS = {
-    "llama-3.3-70b-versatile": {"rpm": 30,  "tpm": 6_000,   "rpd": 14_400, "desc": "Best quality (default)"},
-    "llama-3.1-8b-instant":    {"rpm": 30,  "tpm": 20_000,  "rpd": 14_400, "desc": "Fastest, good quality"},
+    "openai/gpt-oss-120b": {"rpm": 30,  "tpm": 6_000,   "rpd": 14_400, "desc": "Best quality (default)"},
+    "openai/gpt-oss-20b":    {"rpm": 30,  "tpm": 20_000,  "rpd": 14_400, "desc": "Fastest, good quality"},
     "gemma2-9b-it":            {"rpm": 30,  "tpm": 15_000,  "rpd": 14_400, "desc": "Google Gemma 2"},
     "mixtral-8x7b-32768":      {"rpm": 30,  "tpm": 5_000,   "rpd": 14_400, "desc": "Mixtral, large context"},
 }
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 
 # ── Multi-key rotation manager ───────────────────────────────────────────────────
