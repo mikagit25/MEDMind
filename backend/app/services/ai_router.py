@@ -726,13 +726,18 @@ async def _stream_ollama(messages: list, system_prompt: str):
 
 
 async def _call_free_ai(messages: list, system_prompt: str) -> tuple[str, str]:
-    """Try Ollama → Gemini → Cerebras → SambaNova → Groq → raise. Returns (text, model_label)."""
-    # 1. Ollama — local, completely free, no API key needed
-    try:
-        text = await _call_ollama(messages, system_prompt)
-        return text, f"ollama/{settings.OLLAMA_MODEL}"
-    except Exception as e:
-        logger.debug("Ollama not available: %s", e)
+    """Try Groq → Gemini → Cerebras → SambaNova → Ollama → raise. Returns (text, model_label).
+
+    Groq goes first (~3 s, same order as route_ai_stream). Ollama runs on the
+    server CPU (~75 s per answer), so it is only the last-resort fallback.
+    """
+    # 1. Groq (KEY_1/KEY_2 — user-reserved, fast)
+    if _groq_user_keys():
+        try:
+            text = await _call_groq(messages, system_prompt)
+            return text, f"groq/{settings.GROQ_MODEL}"
+        except Exception as e:
+            logger.warning("Groq failed, trying Gemini: %s", e)
 
     # 2. Gemini Flash (free tier — aistudio.google.com)
     if settings.GEMINI_API_KEY:
@@ -742,7 +747,7 @@ async def _call_free_ai(messages: list, system_prompt: str) -> tuple[str, str]:
         except Exception as e:
             logger.warning("Gemini failed, trying Cerebras: %s", e)
 
-    # 3. Cerebras (free tier — 900 tok/s, 5 key rotation)
+    # 3. Cerebras
     if _cerebras_user_keys():
         try:
             text = await _call_cerebras(messages, system_prompt)
@@ -750,21 +755,20 @@ async def _call_free_ai(messages: list, system_prompt: str) -> tuple[str, str]:
         except Exception as e:
             logger.warning("Cerebras failed, trying SambaNova: %s", e)
 
-    # 4. SambaNova (free tier — 3 key rotation)
+    # 4. SambaNova
     if _sambanova_keys():
         try:
             text = await _call_sambanova(messages, system_prompt)
             return text, f"sambanova/{settings.SAMBANOVA_MODEL}"
         except Exception as e:
-            logger.warning("SambaNova failed, trying Groq: %s", e)
+            logger.warning("SambaNova failed, trying Ollama: %s", e)
 
-    # 5. Groq (last resort — KEY_1/KEY_2 only, user-reserved)
-    if settings.GROQ_API_KEY:
-        try:
-            text = await _call_groq(messages, system_prompt)
-            return text, f"groq/{settings.GROQ_MODEL}"
-        except Exception as e:
-            logger.warning("Groq failed: %s", e)
+    # 5. Ollama — local CPU, slow; last resort when all API keys are exhausted
+    try:
+        text = await _call_ollama(messages, system_prompt)
+        return text, f"ollama/{settings.OLLAMA_MODEL}"
+    except Exception as e:
+        logger.debug("Ollama not available: %s", e)
 
     raise RuntimeError(
         "No free AI backend available. "
